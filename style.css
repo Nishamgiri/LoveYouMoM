@@ -1,0 +1,168 @@
+/* Reset & Body */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #ffe6e9, #ffd1dc);
+    overflow-x: hidden;
+    color: #333;
+}
+
+/* Hearts Container */
+#hearts-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Main Container */
+.main-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* Hero Section */
+.hero-section {
+    text-align: center;
+    padding: 50px 20px;
+}
+.hero-title {
+    font-family: 'Sacramento', cursive;
+    font-size: 52px;
+    color: #e91e63;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+}
+.hero-subtitle {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Photo Section */
+.photo-section {
+    display: flex;
+    justify-content: center;
+    margin: 50px 0;
+}
+.photo-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    text-align: center;
+    max-width: 500px;
+}
+.mom-photo {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 6px solid #e91e63;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.photo-title {
+    margin-top: 20px;
+    font-size: 26px;
+    font-weight: 500;
+    color: #e91e63;
+}
+.photo-subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* Memo Section */
+.memo-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+.memo-card {
+    background: #fff;
+    padding: 35px 30px;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    max-width: 700px;
+    text-align: center;
+}
+.memo-title {
+    font-family: 'Sacramento', cursive;
+    font-size: 36px;
+    color: #e91e63;
+    margin-bottom: 20px;
+}
+.memo-text {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #555;
+}
+.memo-signature {
+    margin-top: 20px;
+    font-family: 'Sacramento', cursive;
+    font-size: 26px;
+    color: #e91e63;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    font-size: 25px;
+    color: #e91e63;
+    opacity: 0.8;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translate(0,0) scale(1); opacity: 0.8; }
+    100% { transform: translate(50px, -120vh) scale(1.5); opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .photo-section, .memo-section {
+        flex-direction: column;
+    }
+    .photo-card {
+        margin-bottom: 20px;
+    }
+    .hero-title {
+        font-size: 40px;
+    }
+    .memo-title {
+        font-size: 28px;
+    }
+    .memo-signature {
+        font-size: 22px;
+    }
+    .mom-photo {
+        max-width: 300px;
+        border-radius: 15px;
+    }
+}
+.heart {
+    position: absolute;
+    color: #e91e63;
+    opacity: 0.8;
+    animation: floatUp linear forwards;
+}
+
+/* Float Up Animation with Drift */
+@keyframes floatUp {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+    100% { transform: translate(var(--drift), -120vh) scale(1.5); opacity: 0; }
+}
